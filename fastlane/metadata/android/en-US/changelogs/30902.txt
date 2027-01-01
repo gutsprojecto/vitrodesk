@@ -1,0 +1,5 @@
+- Fast scrolling in tmux stays in one piece
+- The keyboard on screen opens with a tap, also in tmux and with a real keyboard attached
+- A short message when files are downloaded or uploaded
+- Clearer question for the tmux session
+- Backups are called .vitrodeskbackup, older ones can still be restored

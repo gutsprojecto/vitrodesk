@@ -1,0 +1,28 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/widget_card"
+  android:padding="8dp">
+
+  <GridView
+    android:id="@+id/widget_grid"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:columnWidth="150dp"
+    android:horizontalSpacing="6dp"
+    android:listSelector="@android:color/transparent"
+    android:numColumns="auto_fit"
+    android:scrollbars="none"
+    android:stretchMode="columnWidth"
+    android:verticalSpacing="6dp" />
+
+  <TextView
+    android:id="@+id/widget_empty"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:text="@string/widget_empty"
+    android:textColor="@color/widget_dim"
+    android:textSize="13sp" />
+</FrameLayout>

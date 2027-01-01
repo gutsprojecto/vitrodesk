@@ -1,0 +1,24 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+.cxx/
+local.properties
+*.log
+
+# Keys and signing. Builds need a debug.keystore here: any Android debug key will do.
+*.keystore
+*.jks
+*.p12
+*.key
+*.pem
+
+# Editors and OS
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+
+/CLAUDE.md
+/HANDOFF.md

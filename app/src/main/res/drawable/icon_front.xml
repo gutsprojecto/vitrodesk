@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A V of two panes of glass and a cursor. Made for the middle 72 of 108, what a launcher shows of it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="108dp"
+  android:height="108dp"
+  android:viewportWidth="108"
+  android:viewportHeight="108">
+  <group android:translateX="18" android:translateY="18" android:scaleX="0.6667" android:scaleY="0.6667">
+    <group android:translateX="3" android:translateY="9.5" android:scaleX="0.78" android:scaleY="0.78">
+      <path android:pathData="M63.69,26.05 A2.5,2.5 0 0 1 66,24.5 L88,24.5 A2.5,2.5 0 0 1 90.31,27.95 L67.31,83.95 A2.5,2.5 0 0 1 65,85.5 L43,85.5 A2.5,2.5 0 0 1 40.69,82.05 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="43" android:startY="27" android:endX="56.5" android:endY="83" android:startColor="#FF5B9DFF" android:endColor="#FF1B4FD8" />
+        </aapt:attr>
+      </path>
+      <path android:fillAlpha="0.86" android:pathData="M17.69,27.95 A2.5,2.5 0 0 1 20,24.5 L42,24.5 A2.5,2.5 0 0 1 44.31,26.05 L67.31,82.05 A2.5,2.5 0 0 1 65,85.5 L43,85.5 A2.5,2.5 0 0 1 40.69,83.95 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="20" android:startY="27" android:endX="42.5" android:endY="83" android:startColor="#FF2FDCFA" android:endColor="#FF0098DC" />
+        </aapt:attr>
+      </path>
+      <!-- Where one lies over the other it is lighter. -->
+      <group>
+        <clip-path android:pathData="M20,27 H42 L65,83 H43 Z" />
+        <path android:fillColor="#80FFFFFF" android:pathData="M88,27 H66 L43,83 H65 Z" />
+      </group>
+      <path android:pathData="M20,25.5 H42 M66,25.5 H88" android:strokeColor="#BFFFFFFF" android:strokeLineCap="round" android:strokeWidth="2.5" />
+    </group>
+    <path android:fillColor="#FF1E293B" android:pathData="M70,65 H89 A4,4 0 0 1 93,69 V72.5 A4,4 0 0 1 89,76.5 H70 A4,4 0 0 1 66,72.5 V69 A4,4 0 0 1 70,65 Z" />
+  </group>
+</vector>

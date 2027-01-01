@@ -1,0 +1,5 @@
+- One floating bar for pages, sessions and tools
+- The terminal stays dark in light themes
+- Files, Hosts and Tools look like Home
+- Safer host key, remote desktop and Telnet checks
+- Updated SSH engine

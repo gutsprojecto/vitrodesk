@@ -1,0 +1,4 @@
+<!-- Files of a server that another app is to show. Nothing else can be given away. -->
+<paths>
+  <cache-path name="open" path="open/" />
+</paths>

@@ -1,0 +1,1 @@
+- Closing a session from its menu no longer ends the app

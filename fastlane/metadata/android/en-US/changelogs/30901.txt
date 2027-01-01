@@ -1,0 +1,4 @@
+- Terminals open, switch and close with soft animations
+- Scrolling moves by pixels and glides in tmux, too
+- Menus and windows are frosted glass
+- Links open with a tap of the finger, also in tmux

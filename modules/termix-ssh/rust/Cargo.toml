@@ -1,0 +1,58 @@
+[package]
+name = "termix_ssh_core"
+version = "0.5.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[features]
+default = ["telnet", "vnc", "rdp"]
+# Each remote protocol can be left out to keep the binary small.
+telnet = []
+vnc = ["dep:des", "dep:aes", "dep:md-5", "dep:num-bigint", "dep:flate2"]
+rdp = ["dep:ironrdp", "dep:ironrdp-core", "dep:ironrdp-tokio", "dep:tokio-rustls", "dep:x509-cert"]
+
+[dependencies]
+russh = { version = "0.67.1", default-features = false, features = [
+  "ring", "flate2", "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "cipher-3des",
+  "kex-dh", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1",
+] }
+russh-sftp = { version = "4.0.0", features = ["raw-string"] }
+tokio = { version = "1.55", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros", "fs"] }
+uniffi = { version = "0.33.0", features = ["tokio"] }
+thiserror = "2"
+hex = "0.4"
+async-trait = "0.1"
+socket2 = { version = "0.6", features = ["all"] }
+tokio-util = "0.7.20"
+zeroize = "1.9"
+rand = "0.10"
+sha2 = "0.11"
+des = { version = "0.9", optional = true }
+aes = { version = "0.9", optional = true }
+md-5 = { version = "0.11", optional = true }
+num-bigint = { version = "0.5", optional = true }
+flate2 = { version = "1", optional = true }
+ironrdp = { git = "https://github.com/Devolutions/IronRDP", rev = "a0d1161d035d53c4cd5a54f8b87569394e86f5c0", optional = true, features = ["connector", "session", "graphics", "dvc", "svc", "displaycontrol", "pdu"] }
+ironrdp-core = { git = "https://github.com/Devolutions/IronRDP", rev = "a0d1161d035d53c4cd5a54f8b87569394e86f5c0", optional = true, features = ["alloc"] }
+ironrdp-tokio = { git = "https://github.com/Devolutions/IronRDP", rev = "a0d1161d035d53c4cd5a54f8b87569394e86f5c0", optional = true }
+# The app checks the RDP certificate itself (rdp_tls.rs), so this is the plain TLS stack.
+tokio-rustls = { version = "0.26", optional = true, default-features = false, features = ["ring", "tls12"] }
+x509-cert = { version = "0.3", optional = true, default-features = false, features = ["std"] }
+chacha20poly1305 = "0.11"
+scrypt = "0.12"
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+hmac = "0.13"
+sha1 = "0.11"
+tokio = { version = "1.55", features = ["test-util"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

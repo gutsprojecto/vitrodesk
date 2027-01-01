@@ -1,0 +1,6 @@
+<resources>
+  <color name="widget_card">#D9F4F6FA</color>
+  <color name="widget_tile">#14101828</color>
+  <color name="widget_text">#FF1B2430</color>
+  <color name="widget_dim">#FF5B6675</color>
+</resources>

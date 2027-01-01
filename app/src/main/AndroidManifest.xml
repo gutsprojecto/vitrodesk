@@ -1,0 +1,130 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+  <application
+    android:name=".VitroDeskApp"
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:icon="@mipmap/ic_launcher"
+    android:label="${appLabel}"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.VitroDesk.Start">
+    <activity
+      android:name=".MainActivity"
+      android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density|fontScale|colorMode|assetsPaths"
+      android:exported="true"
+      android:launchMode="singleTask"
+      android:windowSoftInputMode="adjustResize">
+      <!-- Links of other apps. The app asks before it connects. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="ssh" />
+        <data android:scheme="vnc" />
+        <data android:scheme="telnet" />
+      </intent-filter>
+      <!-- Files to put on a server. -->
+      <intent-filter android:label="@string/share_to">
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="*/*" />
+      </intent-filter>
+      <!-- A long press on the tile. -->
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+      </intent-filter>
+    </activity>
+
+    <!-- The widget and the tile open servers through this one. Closed for other apps: it asks nothing. -->
+    <activity-alias
+      android:name=".OpenServer"
+      android:exported="false"
+      android:targetActivity=".MainActivity" />
+
+    <!-- The way in from the launcher, once for each icon. Only one of them is on, see AppIcon. -->
+    <activity-alias
+      android:name=".IconIce"
+      android:enabled="true"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".IconWhite"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_white"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".IconDark"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_dark"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <!-- Keeps open sessions alive in the background, with a notification that lists them. -->
+    <service
+      android:name=".service.SessionService"
+      android:exported="false"
+      android:foregroundServiceType="remoteMessaging" />
+
+    <receiver
+      android:name=".widgets.QuickConnectWidgetProvider"
+      android:exported="false"
+      android:label="@string/page_hosts">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget" />
+    </receiver>
+    <service
+      android:name=".widgets.HostCollectionService"
+      android:exported="false"
+      android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+    <!-- Only the system can bind it. -->
+    <service
+      android:name=".widgets.HostTileService"
+      android:exported="true"
+      android:icon="@drawable/tile"
+      android:label="@string/tile"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <provider
+      android:name="androidx.core.content.FileProvider"
+      android:authorities="${applicationId}.open"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/open_paths" />
+    </provider>
+  </application>
+</manifest>

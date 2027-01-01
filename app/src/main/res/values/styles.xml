@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="start_background">#141513</color>
+
+  <style name="Theme.VitroDesk" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/start_background</item>
+  </style>
+
+  <style name="Theme.VitroDesk.Start" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">@color/start_background</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/icon_front_dark</item>
+    <item name="postSplashScreenTheme">@style/Theme.VitroDesk</item>
+  </style>
+</resources>

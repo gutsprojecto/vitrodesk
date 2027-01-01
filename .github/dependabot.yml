@@ -1,0 +1,30 @@
+version: 2
+# One pull request a week for each kind. New versions wait a few days, in case one is taken back.
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { gradle: { patterns: ["*"] } }
+    commit-message: { prefix: chore }
+
+  - package-ecosystem: cargo
+    directories: [/modules/termix-ssh/rust, /modules/termix-ssh/bindgen]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { cargo: { patterns: ["*"] } }
+    commit-message: { prefix: chore }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { actions: { patterns: ["*"] } }
+    commit-message: { prefix: chore }
+
+  - package-ecosystem: docker
+    directory: /modules/termix-ssh/test-server
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { docker: { patterns: ["*"] } }
+    commit-message: { prefix: chore }

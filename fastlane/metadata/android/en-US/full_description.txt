@@ -1,0 +1,24 @@
+VitroDesk is an SSH client for Android tablets, made for working with a keyboard, a mouse or trackpad and long running tmux sessions. It connects straight from the tablet, with no server and no account.
+
+Features
+
+* SSH terminal with tabs, key rows, snippets, history, find, tmux and screen attach, and hardware keyboard shortcuts
+* File manager over SFTP with resume, an editor and a view beside the terminal
+* Docker containers, logs, stats and compose stacks
+* Host metrics for CPU, memory, disk, network and processes
+* systemd and OpenRC services with the journal
+* SSH tunnels: local, remote and dynamic
+* VNC and Telnet
+* Wake-on-LAN and host status
+* Hosts in folders, import and export, and encrypted local backups
+* App lock with fingerprint and a PIN as backup
+* Home screen widget and quick settings tile
+* Split view
+
+Your data stays on your device. Hosts, logins and snippets are saved in an encrypted database. The app sends no usage statistics.
+
+Thank you, Termix
+
+VitroDesk is an independent fork of Termix Mobile (https://github.com/Termix-SSH/Mobile), which brought almost everything this app is made of. It is not affiliated with the Termix project.
+
+VitroDesk is free and open source under the Apache 2.0 license. Source code: https://github.com/gutsprojecto/vitrodesk

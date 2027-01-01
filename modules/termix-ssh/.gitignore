@@ -1,0 +1,3 @@
+android/src/main/jniLibs/
+test-server/out/
+dist/
